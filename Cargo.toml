@@ -28,7 +28,8 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 strip = true
-panic = "abort"
+# Bozuk bir dosya yalniz kendi isini durdursun, program kapanmasin.
+panic = "unwind"
 # Geliştirirken: son hâl kadar hızlı çalışır, çok daha çabuk derlenir.
 [profile.dene]
 inherits = "release"

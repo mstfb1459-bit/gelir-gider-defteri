@@ -178,18 +178,18 @@ fn renkler(tur: Tur, h: f32, bas: f32, secili: bool) -> (Color32, Color32, Color
     match tur {
         Tur::Ana => {
             let dolgu = ara(ara(ton::bakir(), ton::acik(), h), ton::bakir(), bas * 0.6);
-            let yz = if ton::ozel() { ton::ustunde(dolgu) } else { ara(Color32::WHITE, ton::koyu(), h) };
+            let yz = ton::ustunde(dolgu);
             (dolgu, Color32::TRANSPARENT, yz)
         }
         Tur::Yan => (
             ara(ara(ton::kart2(), ton::koyu(), h.max(secili)), ton::bakir(), (h * 0.35).max(secili * 0.45) + bas * 0.2),
             ara(ton::kenar(), ton::acik(), h.max(secili) * 0.8),
-            ara(ton::yazi(), ton::parlama(), h.max(secili)),
+            ara(ton::yazi(), ton::okunur(ton::parlama(), ton::koyu(), 5.5), h.max(secili)),
         ),
         Tur::Sade => (
             ton::koyu().gamma_multiply(h.max(secili) * 0.95),
             Color32::TRANSPARENT,
-            ara(ton::sonuk(), ton::parlama(), h.max(secili)),
+            ara(ton::sonuk(), ton::okunur(ton::parlama(), ton::koyu(), 5.5), h.max(secili)),
         ),
     }
 }
@@ -262,7 +262,8 @@ pub fn menu_satiri(ui: &mut Ui, ikon: &str, metin: &str, secili: bool) -> Respon
         2.0,
         ton::acik().gamma_multiply(s),
     );
-    let c = ara(ara(ton::sonuk(), ton::parlama(), h), ton::parlama(), s);
+    let ust = ton::okunur(ton::parlama(), ton::koyu(), 5.5);
+    let c = ara(ara(ton::sonuk(), ust, h), ust, s);
     p.text(pos2(q.left() + 24.0 + 2.0 * h, q.center().y + 0.5), Align2::CENTER_CENTER, ikon, simge_yazi(17.0), c);
     p.text(pos2(q.left() + 46.0 + 2.0 * h, q.center().y), Align2::LEFT_CENTER, metin, kalin(15.0), c);
     odak_cercevesi(ui, &r, 11.0);

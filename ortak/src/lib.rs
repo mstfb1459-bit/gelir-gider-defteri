@@ -5,8 +5,11 @@ pub mod dil;
 pub mod dosya;
 pub mod kabuk;
 pub mod kup;
+pub mod ofis;
 #[cfg(feature = "resim")]
 pub mod resim;
+#[cfg(feature = "resim")]
+pub use image;
 pub mod ses;
 pub mod takvim;
 pub mod tema;
